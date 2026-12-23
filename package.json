@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test_uat": "cross-env ENV_NAME=uat npx playwright test"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/neotee314/saucedemp-playwright-typescript.git"

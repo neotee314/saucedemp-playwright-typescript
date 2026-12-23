@@ -1,13 +1,13 @@
 import {test as baseTest} from './pom-fixture'
-import {CommonUtils} from "../utils/CommonUtils";
+import {EncryptionUtils} from "../utils/EncryptionUtils";
 
 type CommonFixturesType = {
-    common: CommonUtils,
+    encryptionUtil: EncryptionUtils,
 }
 
 export const test = baseTest.extend<CommonFixturesType>({
-    common: async ({}, use) => {
-        use(new CommonUtils());
+    encryptionUtil: async ({}, use) => {
+        use(new EncryptionUtils());
     }
 })
 

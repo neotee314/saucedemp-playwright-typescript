@@ -1,6 +1,7 @@
 import crypto from "crypto-js";
 
-export class CommonUtils {
+export class EncryptionUtils {
+
     private readonly secretKey: string;
 
     constructor() {
@@ -18,7 +19,6 @@ export class CommonUtils {
             data,
             this.secretKey
         );
-        const dec = decrypted.toString(crypto.enc.Utf8);
         return decrypted.toString(crypto.enc.Utf8);
     }
 

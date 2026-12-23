@@ -2,13 +2,15 @@ import {test as baseTest} from './common-fixture';
 
 
 type HooksFixturesType = {
-    gotoUrl:void,
-    logout:void
+    openLoginPage: void,
+    logout: void
 }
 
-baseTest.extend<HooksFixturesType>({
-    gotoUrl:async({login},use)=>{
+export const test = baseTest.extend<HooksFixturesType>({
+    openLoginPage: async ({login}, use) => {
         await login.openLoginPage();
         await use();
     }
 })
+
+export {expect} from '@playwright/test';
