@@ -8,7 +8,7 @@
 
 A structured QA Engineering project for testing the [SauceDemo](https://www.saucedemo.com/) e-commerce web application.
 
-This repository contains a detailed Test Plan, Test Suites, Test Scenarios, Test Cases, Test Data, Expected Results, and a test automation strategy.
+This repository contains a detailed Test Plan, Test Suites, Test Scenarios, Test Cases, Test Data and a test automation strategy.
 
 The test management approach is inspired by professional platforms such as Jira Xray, Azure DevOps Test Plans, and aqua.
 
@@ -39,7 +39,6 @@ The documentation is intended to serve as the functional testing specification a
 - Organize test cases into structured test suites.
 - Document preconditions, test data, execution steps, and expected results.
 - Cover positive, negative, and boundary conditions.
-- Test different predefined user accounts and their specific behaviors.
 - Validate the complete shopping and checkout workflow.
 - Identify and document application defects.
 - Establish traceability between Test Plans, Test Suites, Test Scenarios, Test Cases, and Test Scripts.
@@ -58,7 +57,6 @@ TP-SD-001
     |       +-- SC-002: Invalid Credentials
     |       +-- SC-003: Empty Credentials
     |       +-- SC-004: Locked User
-    |       +-- SC-005: Login Form Interaction
     |
     +-- TS-002: Inventory & Products
     |       +-- SC-006: Product Listing
@@ -115,9 +113,8 @@ TP-SD-001
 | Test Environment | Web Browser |
 | Test Data | Predefined SauceDemo accounts and product catalog |
 
-# 4. Application Reference Data
 
-## 4.1 Product Catalog
+# 4 Product Catalog
 
 The following six products form the initial reference dataset for inventory, cart, sorting, and checkout tests.
 
@@ -130,89 +127,13 @@ The following six products form the initial reference dataset for inventory, car
 | PROD-005 | Sauce Labs Onesie | $7.99 | Clothing |
 | PROD-006 | Test.allTheThings() T-Shirt (Red) | $15.99 | Clothing |
 
-### Product Sorting Reference
 
-**Name A-Z**
 
-1. Sauce Labs Backpack
-2. Sauce Labs Bike Light
-3. Sauce Labs Bolt T-Shirt
-4. Sauce Labs Fleece Jacket
-5. Sauce Labs Onesie
-6. Test.allTheThings() T-Shirt (Red)
 
-**Name Z-A**
 
-1. Test.allTheThings() T-Shirt (Red)
-2. Sauce Labs Onesie
-3. Sauce Labs Fleece Jacket
-4. Sauce Labs Bolt T-Shirt
-5. Sauce Labs Bike Light
-6. Sauce Labs Backpack
+# 5. Test Suites & Test Cases
 
-**Price Low-High**
-
-1. Sauce Labs Onesie – $7.99
-2. Sauce Labs Bike Light – $9.99
-3. Sauce Labs Bolt T-Shirt – $15.99
-4. Test.allTheThings() T-Shirt (Red) – $15.99
-5. Sauce Labs Backpack – $29.99
-6. Sauce Labs Fleece Jacket – $49.99
-
-**Price High-Low**
-
-1. Sauce Labs Fleece Jacket – $49.99
-2. Sauce Labs Backpack – $29.99
-3. Sauce Labs Bolt T-Shirt – $15.99
-4. Test.allTheThings() T-Shirt (Red) – $15.99
-5. Sauce Labs Bike Light – $9.99
-6. Sauce Labs Onesie – $7.99
-
-Note: The two $15.99 products have equal prices. Their relative order should be checked against the actual application behavior rather than assumed to be a functional requirement.
-
-## 4.2 Checkout Calculation Reference
-
-| Attribute | Value |
-|---|---|
-| Currency | USD |
-| Tax Rate | 8% |
-| Payment Information | SauceCard #31337 |
-| Shipping Information | Free Pony Express Delivery |
-
-### Calculation Test Data
-
-| Data ID | Selected Products | Item Total | Tax | Final Total |
-|---|---|---:|---:|---:|
-| TD-PRICE-001 | Onesie | $7.99 | $0.64 | $8.63 |
-| TD-PRICE-002 | Bike Light | $9.99 | $0.80 | $10.79 |
-| TD-PRICE-003 | Backpack | $29.99 | $2.40 | $32.39 |
-| TD-PRICE-004 | Backpack + Bike Light | $39.98 | $3.20 | $43.18 |
-| TD-PRICE-005 | All six products | $129.94 | $10.40 | $140.34 |
-
-Tax values are rounded to two decimal places.
-
-# 5. Test User Accounts
-
-SauceDemo provides predefined accounts for testing different application behaviors.
-
-All six accounts use the following password:
-
-`secret_sauce`
-
-| User ID | Username | Account Type | Testing Purpose |
-|---|---|---|---|
-| USER-001 | standard_user | Standard | Baseline functional testing |
-| USER-002 | locked_out_user | Locked Out | Authentication validation |
-| USER-003 | problem_user | Problem | Functional and UI defect testing |
-| USER-004 | performance_glitch_user | Performance | Response-time and timeout testing |
-| USER-005 | error_user | Error | Error-related functional testing |
-| USER-006 | visual_user | Visual | Visual regression testing |
-
-Important: The accounts are not interchangeable. Tests should verify the intended behavior of each account independently. Known account-specific issues are documented in TS-009.
-
-# 6. Test Suites & Test Cases
-
-# TS-001: Authentication & Login
+## TS-001: Authentication & Login
 
 **Test Suite ID:** TS-001
 
@@ -226,7 +147,6 @@ Important: The accounts are not interchangeable. Tests should verify the intende
 | TC-LOGIN-002 | Login with problem user | Login page is open. | 1. Enter `problem_user`.<br>2. Enter password.<br>3. Click Login. | Authentication succeeds and Inventory page opens. | High |
 | TC-LOGIN-003 | Login with performance user | Login page is open. | 1. Enter `performance_glitch_user`.<br>2. Enter password.<br>3. Click Login. | Authentication succeeds and Inventory page eventually loads. | High |
 | TC-LOGIN-004 | Login with error user | Login page is open. | 1. Enter `error_user`.<br>2. Enter password.<br>3. Click Login. | Authentication succeeds and Inventory page opens. | High |
-| TC-LOGIN-005 | Login with visual user | Login page is open. | 1. Enter `visual_user`.<br>2. Enter password.<br>3. Click Login. | Authentication succeeds and Inventory page opens. | High |
 
 ### Test Scenario SC-002: Invalid Credentials
 
