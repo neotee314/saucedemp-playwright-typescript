@@ -7,7 +7,7 @@ import {defineConfig, devices} from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config({
-    path: process.env.ENV_NAME ? `./env-files/.env.${process.env.ENV_NAME}` : './env-files/.env.uat',
+    path: process.env.ENV_NAME ? `./env-files/.env.${process.env.ENV_NAME}` : './env-files/.env.a',
 });
 
 /**
@@ -32,6 +32,7 @@ export default defineConfig({
 
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
+        testIdAttribute: 'data-test',
     },
 
     /* Configure projects for major browsers */

@@ -1,33 +1,47 @@
 import {test, expect} from "../fixtures/hooks-fixture";
-import loginTestData from '../test-data/login-module-data.json';
+import loginTestData from "../test-data/login-module-data.json";
+import {LoginScenario} from "../types/types";
 
-for (const [userType, userData] of Object.entries(loginTestData)) {
 
-    const credentials = {
-        username: userData.username,
-        password: userData.password,
-    };
+const scenarios = loginTestData as Record<string, LoginScenario>;
 
-    test(`Verify login with user: ${userType}`, async ({
-                                                           openLoginPage,
-                                                           page,
-                                                           login
-                                                       }) => {
+test.describe("TS-001: Authentication & Login", {
+    tag: ["@TS-001", "@login"]
+}, () => {
 
-        await login.login(credentials);
+    for (const [scenarioId, scenario] of Object.entries(scenarios)) {
 
-        if (userData.expected_result === "success") {
+        test.describe(`${scenarioId}: ${scenario.name}`, {
+            tag: [`@${scenarioId}`]
+        }, () => {
 
-            await expect(page).toHaveTitle('Swag Labs');
-            await expect(page).toHaveURL(/inventory/);
+            for (const [testCaseId, credentials] of Object.entries(scenario.testCases)) {
 
-        } else {
+                test(testCaseId, {
+                    tag: [`@${testCaseId}`]
+                }, async ({openLoginPage, page, login}) => {
 
-            const errorMessage = page.locator('[data-test="error"]');
+                    test.info().annotations.push(
+                        {type: "Test Suite ID", description: "TS-001"},
+                        {type: "Test Scenario ID", description: scenarioId},
+                        {type: "Test Case ID", description: testCaseId}
+                    );
 
-            await expect(errorMessage).toBeVisible();
+                    // Arrange
+                    void openLoginPage;
 
-        }
+                    // Act
+                    await login.login(credentials);
 
-    });
-}
+                    // Assert
+                    if (credentials.expected === "success") {
+                        await expect(page).toHaveURL(/inventory/);
+                        await expect(page).toHaveTitle("Swag Labs");
+                    } else {
+                        await expect(login.errorMessage).toBeVisible();
+                    }
+                });
+            }
+        });
+    }
+});

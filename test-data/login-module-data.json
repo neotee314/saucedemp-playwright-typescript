@@ -1,52 +1,86 @@
+
 {
-  "standard_user": {
-    "username": "standard_user",
-    "password": "secret_sauce",
-    "expected_result": "success"
+  "SC-001": {
+    "name": "Valid Authentication",
+    "testCases": {
+      "TC-LOGIN-001": {
+        "username": "standard_user",
+        "password": "secret_sauce",
+        "expected": "success"
+      },
+      "TC-LOGIN-002": {
+        "username": "problem_user",
+        "password": "secret_sauce",
+        "expected": "success"
+      },
+      "TC-LOGIN-003": {
+        "username": "performance_glitch_user",
+        "password": "secret_sauce",
+        "expected": "success"
+      },
+      "TC-LOGIN-004": {
+        "username": "error_user",
+        "password": "secret_sauce",
+        "expected": "success"
+      }
+    }
   },
-  "problem_user": {
-    "username": "problem_user",
-    "password": "secret_sauce",
-    "expected_result": "success"
+
+  "SC-002": {
+    "name": "Invalid Credentials",
+    "testCases": {
+      "TC-LOGIN-006": {
+        "username": "invalid_user",
+        "password": "secret_sauce",
+        "expected": "failure"
+      },
+      "TC-LOGIN-007": {
+        "username": "standard_user",
+        "password": "wrong_password",
+        "expected": "failure"
+      },
+      "TC-LOGIN-008": {
+        "username": "STANDARD_USER",
+        "password": "secret_sauce",
+        "expected": "failure"
+      },
+      "TC-LOGIN-010": {
+        "username": "invalid_user",
+        "password": "wrong_password",
+        "expected": "failure"
+      }
+    }
   },
-  "performance_glitch_user": {
-    "username": "performance_glitch_user",
-    "password": "secret_sauce",
-    "expected_result": "success"
+
+  "SC-003": {
+    "name": "Empty Credentials",
+    "testCases": {
+      "TC-LOGIN-011": {
+        "username": "",
+        "password": "",
+        "expected": "failure"
+      },
+      "TC-LOGIN-012": {
+        "username": "",
+        "password": "secret_sauce",
+        "expected": "failure"
+      },
+      "TC-LOGIN-013": {
+        "username": "standard_user",
+        "password": "",
+        "expected": "failure"
+      }
+    }
   },
-  "error_user": {
-    "username": "error_user",
-    "password": "secret_sauce",
-    "expected_result": "success"
-  },
-  "visual_user": {
-    "username": "visual_user",
-    "password": "secret_sauce",
-    "expected_result": "success"
-  },
-  "invalid_username": {
-    "username": "invalid_user",
-    "password": "secret_sauce",
-    "expected_result": "failure"
-  },
-  "invalid_password": {
-    "username": "standard_user",
-    "password": "wrong_password",
-    "expected_result": "failure"
-  },
-  "empty_username": {
-    "username": "",
-    "password": "secret_sauce",
-    "expected_result": "failure"
-  },
-  "empty_password": {
-    "username": "standard_user",
-    "password": "",
-    "expected_result": "failure"
-  },
-  "locked_out_user": {
-    "username": "locked_out_user",
-    "password": "secret_sauce",
-    "expected_result": "failure"
+
+  "SC-004": {
+    "name": "Locked User",
+    "testCases": {
+      "TC-LOGIN-014": {
+        "username": "locked_out_user",
+        "password": "secret_sauce",
+        "expected": "failure"
+      }
+    }
   }
 }

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test_uat": "cross-env ENV_NAME=uat npx playwright test"
+    "test_a": "cross-env ENV_NAME=a npx playwright test"
   },
   "repository": {
     "type": "git",
