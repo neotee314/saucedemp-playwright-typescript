@@ -370,39 +370,6 @@ The following six products form the initial reference dataset for inventory, car
 | TC-E2E-005 | Cancel checkout and continue shopping | Standard user account. | Add product → Open cart → Checkout → Cancel. | User returns to Inventory and can continue shopping. | Medium |
 | TC-E2E-006 | Reset and perform new purchase | Standard user account. | Add products → Reset App State → Add a new product → Checkout. | Only newly selected products are included. | High |
 
-# 8. Test Data Management
-
-## 8.1 Login Test Data
-
-| Data ID | Username | Password | Expected Result |
-|---|---|---|---|
-| TD-LOGIN-001 | standard_user | secret_sauce | Successful login |
-| TD-LOGIN-002 | locked_out_user | secret_sauce | Login blocked |
-| TD-LOGIN-003 | problem_user | secret_sauce | Successful login |
-| TD-LOGIN-004 | performance_glitch_user | secret_sauce | Successful login with delay |
-| TD-LOGIN-005 | error_user | secret_sauce | Successful login |
-| TD-LOGIN-006 | visual_user | secret_sauce | Successful login |
-| TD-LOGIN-007 | invalid_user | wrong_password | Invalid credentials |
-| TD-LOGIN-008 | Empty | Empty | Username required |
-| TD-LOGIN-009 | standard_user | Empty | Password required |
-
-## 8.2 Checkout Test Data
-
-| Data ID | First Name | Last Name | Postal Code | Test Purpose |
-|---|---|---|---|---|
-| TD-CHK-001 | John | Doe | 12345 | Valid checkout |
-| TD-CHK-002 | Empty | Doe | 12345 | Missing first name |
-| TD-CHK-003 | John | Empty | 12345 | Missing last name |
-| TD-CHK-004 | John | Doe | Empty | Missing postal code |
-| TD-CHK-005 | Empty | Empty | Empty | All fields empty |
-| TD-CHK-006 | 12345 | Doe | 12345 | Numeric first name |
-| TD-CHK-007 | John | 12345 | 12345 | Numeric last name |
-| TD-CHK-008 | John | Doe | ABCDE | Alphabetic postal code |
-| TD-CHK-009 | @#$% | !@#$ | 12345 | Special characters |
-| TD-CHK-010 | Long string | Long string | 12345 | Long input values |
-
-Note: For TD-CHK-006 through TD-CHK-010, the purpose is to document actual application behavior. These are exploratory validation cases, not assumptions that SauceDemo must reject every value.
-
 
 ## Author
 
