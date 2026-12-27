@@ -16,12 +16,12 @@ test.describe("TestSuite-001: Authentication & Login", {tag: ["@TS-001", "@login
 
                                 test.info().annotations.push(
                                     {
-                                        type: "Test Suite ID",
-                                        description: "TS-001"
+                                        type: "Test Suite",
+                                        description: "TS-001-Authentication & Login"
                                     },
                                     {
-                                        type: "Test Scenario ID",
-                                        description: scenarioId
+                                        type: "Test Scenario",
+                                        description: `${scenarioId}-${scenario.name}`
                                     },
                                     {
                                         type: "Test Case ID",
