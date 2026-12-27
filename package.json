@@ -20,7 +20,7 @@
   "homepage": "https://github.com/neotee314/saucedemp-playwright-typescript#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.12"
   },
   "dependencies": {
     "cross-env": "^10.1.0",
