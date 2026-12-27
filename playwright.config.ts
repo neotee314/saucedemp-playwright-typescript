@@ -7,7 +7,7 @@ import {defineConfig, devices} from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config({
-    path: process.env.ENV_NAME ? `./config/env-files/.env.${process.env.ENV_NAME}` : './config/env-files/.env.acc',
+    path: process.env.ENV_NAME ? `./config/env-files/.env.${process.env.ENV_NAME}` : './config/env-files/.env.demo',
 });
 
 /**
