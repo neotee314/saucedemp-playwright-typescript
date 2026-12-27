@@ -174,13 +174,6 @@ The following six products form the initial reference dataset for inventory, car
 | TC-LOGIN-015 | Dismiss login error | An authentication error is displayed. | 1. Click error close icon. | Error notification disappears. | Low |
 | TC-LOGIN-016 | Retry login after invalid attempt | Login page is open. | 1. Enter invalid credentials.<br>2. Submit.<br>3. Dismiss error.<br>4. Enter valid credentials.<br>5. Submit. | User successfully enters Inventory page. | Medium |
 
-### Test Scenario SC-005: Login Form Interaction
-
-| Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
-|---|---|---|---|---|---|
-| TC-LOGIN-017 | Login using Enter key | Login page is open. | 1. Enter valid username.<br>2. Enter valid password.<br>3. Press Enter. | Login form is submitted successfully. | Medium |
-| TC-LOGIN-018 | Verify password masking | Login page is open. | 1. Enter password. | Password characters are masked. | Low |
-| TC-LOGIN-019 | Verify login page initial state | Browser opens login page. | 1. Inspect username field.<br>2. Inspect password field.<br>3. Inspect Login button. | Login form elements are visible and usable. | Medium |
 
 # TS-002: Inventory & Products
 
