@@ -10,7 +10,6 @@ A structured QA Engineering project for testing the [SauceDemo](https://www.sauc
 
 This repository contains a detailed Test Plan, Test Suites, Test Scenarios, Test Cases, Test Data and a test automation strategy.
 
-The test management approach is inspired by professional platforms such as Jira Xray, Azure DevOps Test Plans, and aqua.
 
 The documentation is intended to serve as the functional testing specification and implementation reference for future Playwright automation.
 
@@ -29,9 +28,6 @@ The documentation is intended to serve as the functional testing specification a
 | Test Types | Functional, UI, Negative, Regression, Exploratory |
 | Automation Framework | Playwright |
 | Programming Language | TypeScript |
-| Test Management Reference | Jira Xray / Azure DevOps / aqua |
-| Test Documentation Format | Markdown |
-| Project Status | Test Design & Documentation |
 
 ## 1.1 Project Objectives
 
