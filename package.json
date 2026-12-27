@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test_a": "cross-env ENV_NAME=a npx playwright test"
+    "test_acc": "cross-env ENV_NAME=acc npx playwright test",
+    "test_acc_ui": "cross-env ENV_NAME=acc npx playwright test --ui"
   },
   "repository": {
     "type": "git",
