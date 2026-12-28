@@ -32,7 +32,35 @@ test.describe('Scenario-SC-006: Product Listing', {tag: [`@SC-006`, `@Product Li
             }
         });
 
+        test('TC-INV-003', {tag: [`@TC-INV-003`]}, async ({inventory}) => {
+
+            await test.step('Open inventory page', async () => {
+                await inventory.openInventoryPage();
+            });
+
+            for (const productData of Object.values(productsData)) {
+
+                await test.step(`Verify product prices: ${productData.name}`, async () => {
+                    const productName = productData.name as ProductName;
+                    const productPrice = inventory.getProductPrice(productName);
+                    console.log("productPrice = ", productPrice);
+                    await expect(productPrice).toHaveText('$' + `${productData.price}`);
+                });
+
+            }
+        });
+
     }
 )
+
+test.describe('Scenario-SC-007: Product Information',{tag: [`@SC-007`,'@Product-Information']}, () => {
+
+
+})
+
+test.describe('Scenario-SC-008: Product Sorting',{tag: [`@SC-008`,'@Product-Sorting']}, () => {
+
+})
+
 
 

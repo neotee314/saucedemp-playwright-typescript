@@ -179,23 +179,24 @@ The following six products form the initial reference dataset for inventory, car
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
 | TC-INV-001 | Verify inventory page | User is logged in as standard_user. | 1. Open Inventory page.<br>2. Verify page heading. | Heading `Products` is displayed. | High |
-| TC-INV-002 | Verify product images | Inventory page is open. | 1. Inspect all six product images. | Each product displays the corresponding image. | Medium |
+| TC-INV-002 | Verify product images | Inventory page is open. | 1. Inspect all  product images. | Each product displays the corresponding image. | Medium |
+| TC-INV-003 | Verify product prices | Inventory page is open. | 1. Inspect all product prices. | Each product displays the corresponding price. | Medium |
 
 ### Test Scenario SC-007: Product Information
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-003 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
+| TC-INV-004 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
 
 ### Test Scenario SC-008: Product Sorting
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-009 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
-| TC-INV-010 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
-| TC-INV-011 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
-| TC-INV-012 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
-| TC-INV-013 | Verify sorting with equal prices | Inventory page is open. | 1. Select Price Low-High.<br>2. Inspect the two $15.99 products. | Both products appear in the correct price group. Their relative order is not assumed. | Low |
+| TC-INV-005 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
+| TC-INV-006 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
+| TC-INV-007 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
+| TC-INV-008 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
+| TC-INV-009 | Verify sorting with equal prices | Inventory page is open. | 1. Select Price Low-High.<br>2. Inspect the two $15.99 products. | Both products appear in the correct price group. Their relative order is not assumed. | Low |
 
 # TS-003: Product Details
 

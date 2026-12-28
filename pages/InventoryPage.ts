@@ -8,7 +8,7 @@ export class InventoryPage {
     private readonly titleContainer: Locator;
     private readonly shoppingCartButton: Locator;
     private readonly inventoryList: Locator;
-    private readonly inventoryItemName: Locator;
+
 
     constructor(page: Page) {
         this.page = page;
@@ -17,7 +17,6 @@ export class InventoryPage {
         this.titleContainer = page.getByTestId("title");
         this.shoppingCartButton = page.getByTestId("shopping-cart-link");
         this.inventoryList = page.getByTestId("inventory-list");
-        this.inventoryItemName = page.getByTestId("inventory-item-name");
 
     }
 
@@ -30,11 +29,18 @@ export class InventoryPage {
     }
 
     private getProductByName(name: ProductName): Locator {
-        return this.inventoryList
-            .getByTestId("inventory-item")
-            .filter({
-                has: this.inventoryItemName.getByText(name, {exact: true})
-            });
+        const inventoryItems = this.inventoryList.getByTestId("inventory-item");
+
+        const productName = this.page
+            .getByTestId("inventory-item-name")
+            .getByText(name, { exact: true });
+
+        return inventoryItems.filter({ has: productName });
+    }
+
+    async addProductToCart(name: ProductName) {
+        const product = this.getProductByName(name);
+        await product.getByRole('button', {name: 'Add to cart'}).click();
     }
 
     getProductName(name: ProductName): Locator {
