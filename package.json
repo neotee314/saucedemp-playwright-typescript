@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test_demo": "cross-env ENV_NAME=demo npx playwright test",
-    "test_demo_ui": "cross-env ENV_NAME=demo npx playwright test --ui"
+    "test_demo_ui": "cross-env ENV_NAME=demo npx playwright test --ui",
+    "test_demo_login": "cross-env ENV_NAME=demo npx playwright test login-module.spec.ts",
+    "test_demo_inventory": "cross-env ENV_NAME=demo npx playwright test inventory-module.spec.ts"
   },
   "repository": {
     "type": "git",

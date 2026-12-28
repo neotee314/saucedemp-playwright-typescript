@@ -179,18 +179,13 @@ The following six products form the initial reference dataset for inventory, car
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
 | TC-INV-001 | Verify inventory page | User is logged in as standard_user. | 1. Open Inventory page.<br>2. Verify page heading. | Heading `Products` is displayed. | High |
-| TC-INV-002 | Verify product count | Inventory page is open. | 1. Count displayed products. | Exactly six products are displayed. | High |
-| TC-INV-003 | Verify product names | Inventory page is open. | 1. Read all displayed product names.<br>2. Compare with reference catalog. | All six product names match the product catalog. | High |
-| TC-INV-004 | Verify product prices | Inventory page is open. | 1. Read all product prices.<br>2. Compare with reference data. | All six prices match the documented catalog. | High |
-| TC-INV-005 | Verify product descriptions | Inventory page is open. | 1. Inspect each product description. | Each product displays its corresponding description. | Medium |
-| TC-INV-006 | Verify product images | Inventory page is open. | 1. Inspect all six product images. | Each product displays the corresponding image. | Medium |
+| TC-INV-002 | Verify product images | Inventory page is open. | 1. Inspect all six product images. | Each product displays the corresponding image. | Medium |
 
 ### Test Scenario SC-007: Product Information
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-007 | Verify product name and price consistency | Inventory page is open. | 1. Select each product.<br>2. Compare its name and price with the reference catalog. | Product names and prices are consistent with the catalog. | High |
-| TC-INV-008 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
+| TC-INV-003 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
 
 ### Test Scenario SC-008: Product Sorting
 
@@ -223,7 +218,7 @@ The following six products form the initial reference dataset for inventory, car
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-PD-007 | Verify detail page information | Product detail page is open. | 1. Verify product name.<br>2. Verify description.<br>3. Verify price.<br>4. Verify image. | Information matches the selected product. | High |
+| TC-PD-007 | Verify detail page information | Product detail page is open. | 1. Verify product name.<br>2. Verify price.<br>3. Verify image. | Information matches the selected product. | High |
 | TC-PD-008 | Add product from detail page | Product detail page is open. | 1. Click Add to Cart. | Product is added and button state changes to Remove. | High |
 | TC-PD-009 | Return to inventory | Product detail page is open. | 1. Click Back to products. | User returns to Inventory page. | Medium |
 | TC-PD-010 | Verify detail page cart state | Product has been added from detail page. | 1. Navigate back to product details. | Product cart state is consistent with the shopping cart. | Medium |

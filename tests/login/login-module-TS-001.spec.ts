@@ -1,8 +1,15 @@
-import {test, expect} from "../fixtures/hooks-fixture";
-import loginTestData from "../test-data/login-module-data.json";
-import {LoginScenario} from "../types/types";
+import {test, expect} from "../../fixtures/hooks-fixture";
+import loginTestData from "../../test-data/login-module.data.json";
+import {LoginScenario} from "../../types/types";
 
 const testSuite = loginTestData as Record<string, LoginScenario>;
+
+test.use({
+    storageState: {
+        cookies: [],
+        origins: []
+    }
+})
 
 test.describe("TestSuite-001: Authentication & Login", {tag: ["@TS-001", "@login"]}, () => {
 
@@ -10,7 +17,7 @@ test.describe("TestSuite-001: Authentication & Login", {tag: ["@TS-001", "@login
 
             test.describe(`Scenario-${scenarioId}: ${scenario.name}`, {tag: [`@${scenarioId}`, `@${scenario.name}`]}, () => {
 
-                    for (const [testCaseId, testCase] of Object.entries(scenario.testCases)) {
+                    for (const [testCaseId, testCase] of Object.entries(scenario.test_cases)) {
 
                         test(testCaseId, {tag: [`@${testCaseId}`]}, async ({openLoginPage, page, login}) => {
 
