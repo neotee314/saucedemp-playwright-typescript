@@ -186,7 +186,9 @@ The following six products form the initial reference dataset for inventory, car
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-004 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
+| TC-INV-004 | Verify Add to Cart functionality for all products | Inventory page is open. Cart is empty. | 1. Select each of the six products.<br>2. Click the corresponding `Add to cart` button.<br>3. Verify that the selected product is added to the cart. | Each of the six products can be successfully added to the cart. Its action button changes to `Remove`. | High |
+| TC-INV-005 | Verify cart badge increments when adding multiple products | Inventory page is open. Cart is empty. | 1. Add the first product.<br>2. Verify the cart badge displays `1`.<br>3. Add the second product.<br>4. Verify the cart badge displays `2`.<br>5. Repeat until all six products have been added.<br>6. Verify the cart badge displays `6`. | Cart badge increments correctly after each addition, displaying values from `1` to `6`. | High |
+| TC-INV-006 | Verify product button state after adding to cart | Inventory page is open. Cart is empty. | 1. Select a product and click `Add to cart`.<br>2. Verify that its button changes to `Remove`.<br>3. Click `Remove`.<br>4. Verify that its button changes back to `Add to cart`. | Product action button correctly transitions between `Add to cart` and `Remove` according to the product's cart state. | High |
 
 ### Test Scenario SC-008: Product Sorting
 

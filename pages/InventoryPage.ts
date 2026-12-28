@@ -33,9 +33,9 @@ export class InventoryPage {
 
         const productName = this.page
             .getByTestId("inventory-item-name")
-            .getByText(name, { exact: true });
+            .getByText(name, {exact: true});
 
-        return inventoryItems.filter({ has: productName });
+        return inventoryItems.filter({has: productName});
     }
 
     async addProductToCart(name: ProductName) {
@@ -53,6 +53,10 @@ export class InventoryPage {
 
     getProductImage(name: ProductName): Locator {
         return this.getProductByName(name).locator("img.inventory_item_img");
+    }
+
+    getProductButton(name: ProductName): Locator {
+        return this.getProductByName(name).getByRole('button', {name: /^(Add to cart|Remove)$/, exact: true});
     }
 
 
