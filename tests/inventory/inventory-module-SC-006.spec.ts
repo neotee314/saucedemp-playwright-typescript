@@ -22,7 +22,7 @@ test.describe('Scenario-SC-006: Product Listing', {tag: [`@SC-006`, `@Product Li
                 await inventory.openInventoryPage();
             });
 
-            for (const [productId, product] of Object.entries(productsData)) {
+            for (const product of Object.values(productsData)) {
 
                 await test.step(`Verify product image: ${product.name}`, async () => {
                     const productImage = inventory.getProductImage(product.name as ProductName);
