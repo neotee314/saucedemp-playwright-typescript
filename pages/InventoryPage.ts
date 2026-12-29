@@ -43,6 +43,11 @@ export class InventoryPage {
         await product.getByRole('button', {name: 'Add to cart'}).click();
     }
 
+    async removeProductFromCart(name: ProductName) {
+        const product = this.getProductByName(name);
+        await product.getByRole('button', {name: 'Remove'}).click();
+    }
+
     getProductName(name: ProductName): Locator {
         return this.getProductByName(name).getByTestId("inventory-item-name");
     }

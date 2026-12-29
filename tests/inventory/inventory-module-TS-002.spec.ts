@@ -117,6 +117,42 @@ test.describe('Scenario-SC-007: Product Information', {tag: [`@SC-007`, '@Produc
         test.step('Open inventory page', async () => {
             await inventory.openInventoryPage();
         });
+        for (const productData of Object.values(productsData)) {
+            const productName = productData.name as ProductName;
+            await test.step(`Verify Add to Cart functionality for product: ${productData.name}`, async () => {
+                await inventory.addProductToCart(productName);
+            });
+            await test.step(`Verify product: ${productData.name} is added to cart'`, async () => {
+                await expect(inventory.shoppingCart).toHaveText('1');
+            });
+            await test.step(`Verify Button text changed to Remove`, async () => {
+                await expect(inventory.getProductButton(productName)).toHaveText(`Remove`);
+            });
+            await test.step('Change button to `Add to Cart`', async () => {
+                await inventory.removeProductFromCart(productName);
+            });
+        }
+    })
+
+    test('TC-INV-005', {tag: ['@TS-002', '@TC-INV-005']}, async ({inventory, leftNavigation}) => {
+        test.info().annotations.push(
+            {
+                type: "Test Suite",
+                description: "TS-002-Inventory & Products"
+            },
+            {
+                type: "Test Scenario",
+                description: `SC-007: Product Listing`
+            },
+            {
+                type: "Test Case ID",
+                description: 'TC-INV-005'
+            }
+        );
+
+        test.step('Open inventory page', async () => {
+            await inventory.openInventoryPage();
+        });
         let productAddedToCart = 1;
         for (const productData of Object.values(productsData)) {
             const productName = productData.name as ProductName;
@@ -130,7 +166,9 @@ test.describe('Scenario-SC-007: Product Information', {tag: [`@SC-007`, '@Produc
                 await expect(inventory.getProductButton(productName)).toHaveText(`Remove`);
             });
         }
+
     })
+
 
 })
 
