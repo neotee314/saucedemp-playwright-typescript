@@ -179,28 +179,25 @@ The following six products form the initial reference dataset for inventory, car
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
 | TC-INV-001 | Verify inventory page | User is logged in as standard_user. | 1. Open Inventory page.<br>2. Verify page heading. | Heading `Products` is displayed. | High |
-| TC-INV-002 | Verify product count | Inventory page is open. | 1. Count displayed products. | Exactly six products are displayed. | High |
-| TC-INV-003 | Verify product names | Inventory page is open. | 1. Read all displayed product names.<br>2. Compare with reference catalog. | All six product names match the product catalog. | High |
-| TC-INV-004 | Verify product prices | Inventory page is open. | 1. Read all product prices.<br>2. Compare with reference data. | All six prices match the documented catalog. | High |
-| TC-INV-005 | Verify product descriptions | Inventory page is open. | 1. Inspect each product description. | Each product displays its corresponding description. | Medium |
-| TC-INV-006 | Verify product images | Inventory page is open. | 1. Inspect all six product images. | Each product displays the corresponding image. | Medium |
+| TC-INV-002 | Verify product images | Inventory page is open. | 1. Inspect all  product images. | Each product displays the corresponding image. | Medium |
+| TC-INV-003 | Verify product prices | Inventory page is open. | 1. Inspect all product prices. | Each product displays the corresponding price. | Medium |
 
 ### Test Scenario SC-007: Product Information
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-007 | Verify product name and price consistency | Inventory page is open. | 1. Select each product.<br>2. Compare its name and price with the reference catalog. | Product names and prices are consistent with the catalog. | High |
-| TC-INV-008 | Verify Add to Cart buttons | Inventory page is open. | 1. Inspect each product card.<br>2. Verify its action button. | Each product has an available Add to Cart action. | High |
+| TC-INV-004 | Verify Add to Cart functionality for all products | Inventory page is open. Cart is empty. | 1. Select each of the six products.<br>2. Click the corresponding `Add to cart` button.<br>3. Verify that the selected product is added to the cart. | Each of the six products can be successfully added to the cart. Its action button changes to `Remove`. | High |
+| TC-INV-005 | Verify cart badge increments when adding multiple products | Inventory page is open. Cart is empty. | 1. Add the first product.<br>2. Verify the cart badge displays `1`.<br>3. Add the second product.<br>4. Verify the cart badge displays `2`.<br>5. Repeat until all six products have been added.<br>6. Verify the cart badge displays `6`. | Cart badge increments correctly after each addition, displaying values from `1` to `6`. | High |
+| TC-INV-006 | Verify product button state after adding to cart | Inventory page is open. Cart is empty. | 1. Select a product and click `Add to cart`.<br>2. Verify that its button changes to `Remove`.<br>3. Click `Remove`.<br>4. Verify that its button changes back to `Add to cart`. | Product action button correctly transitions between `Add to cart` and `Remove` according to the product's cart state. | High |
 
 ### Test Scenario SC-008: Product Sorting
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-009 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
-| TC-INV-010 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
-| TC-INV-011 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
-| TC-INV-012 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
-| TC-INV-013 | Verify sorting with equal prices | Inventory page is open. | 1. Select Price Low-High.<br>2. Inspect the two $15.99 products. | Both products appear in the correct price group. Their relative order is not assumed. | Low |
+| TC-INV-007 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
+| TC-INV-008 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
+| TC-INV-009 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
+| TC-INV-010 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
 
 # TS-003: Product Details
 
@@ -223,7 +220,7 @@ The following six products form the initial reference dataset for inventory, car
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-PD-007 | Verify detail page information | Product detail page is open. | 1. Verify product name.<br>2. Verify description.<br>3. Verify price.<br>4. Verify image. | Information matches the selected product. | High |
+| TC-PD-007 | Verify detail page information | Product detail page is open. | 1. Verify product name.<br>2. Verify price.<br>3. Verify image. | Information matches the selected product. | High |
 | TC-PD-008 | Add product from detail page | Product detail page is open. | 1. Click Add to Cart. | Product is added and button state changes to Remove. | High |
 | TC-PD-009 | Return to inventory | Product detail page is open. | 1. Click Back to products. | User returns to Inventory page. | Medium |
 | TC-PD-010 | Verify detail page cart state | Product has been added from detail page. | 1. Navigate back to product details. | Product cart state is consistent with the shopping cart. | Medium |

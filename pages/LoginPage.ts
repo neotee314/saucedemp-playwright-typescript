@@ -17,7 +17,7 @@ export class LoginPage {
     }
 
     async openLoginPage(): Promise<void> {
-        await this.page.goto(`${process.env.BASE_URL}`);
+        await this.page.goto('');
     }
 
     async login(credentials: Credentials): Promise<void> {

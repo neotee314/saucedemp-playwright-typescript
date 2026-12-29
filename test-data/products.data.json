@@ -1,0 +1,32 @@
+{
+  "PROD-001": {
+    "name": "Sauce Labs Backpack",
+    "price": 29.99,
+    "image": "images/backpack.jpg"
+  },
+  "PROD-002": {
+    "name": "Sauce Labs Bike Light",
+    "price": 9.99,
+    "image": "images/bike-light.jpg"
+  },
+  "PROD-003": {
+    "name": "Sauce Labs Bolt T-Shirt",
+    "price": 15.99,
+    "image": "images/bolt-t-shirt.jpg"
+  },
+  "PROD-004": {
+    "name": "Sauce Labs Fleece Jacket",
+    "price": 49.99,
+    "image": "images/fleece-jacket.jpg"
+  },
+  "PROD-005": {
+    "name": "Sauce Labs Onesie",
+    "price": 7.99,
+    "image": "images/onesie.jpg"
+  },
+  "PROD-006": {
+    "name": "Test.allTheThings() T-Shirt (Red)",
+    "price": 15.99,
+    "image": "images/red-t-shirt.jpg"
+  }
+}

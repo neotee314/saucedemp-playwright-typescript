@@ -10,6 +10,10 @@ export const test = baseTest.extend<HooksFixturesType>({
     openLoginPage: async ({login}, use) => {
         await login.openLoginPage();
         await use();
+    },
+    logout: async ({leftNavigation}, use) => {
+        await leftNavigation.logout();
+        await use();
     }
 })
 

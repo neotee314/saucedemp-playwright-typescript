@@ -1,7 +1,7 @@
 {
   "SC-001": {
     "name": "Valid Authentication",
-    "testCases": {
+    "test_cases": {
       "TC-LOGIN-001": {
         "username": "standard_user",
         "password": "secret_sauce",
@@ -26,23 +26,23 @@
   },
   "SC-002": {
     "name": "Invalid Credentials",
-    "testCases": {
-      "TC-LOGIN-006": {
+    "test_cases": {
+      "TC-LOGIN-005": {
         "username": "invalid_user",
         "password": "secret_sauce",
         "expected": "failure"
       },
-      "TC-LOGIN-007": {
+      "TC-LOGIN-006": {
         "username": "standard_user",
         "password": "wrong_password",
         "expected": "failure"
       },
-      "TC-LOGIN-008": {
+      "TC-LOGIN-007": {
         "username": "STANDARD_USER",
         "password": "secret_sauce",
         "expected": "failure"
       },
-      "TC-LOGIN-010": {
+      "TC-LOGIN-008": {
         "username": "invalid_user",
         "password": "wrong_password",
         "expected": "failure"
@@ -51,18 +51,18 @@
   },
   "SC-003": {
     "name": "Empty Credentials",
-    "testCases": {
-      "TC-LOGIN-011": {
+    "test_cases": {
+      "TC-LOGIN-009": {
         "username": "",
         "password": "",
         "expected": "failure"
       },
-      "TC-LOGIN-012": {
+      "TC-LOGIN-010": {
         "username": "",
         "password": "secret_sauce",
         "expected": "failure"
       },
-      "TC-LOGIN-013": {
+      "TC-LOGIN-011": {
         "username": "standard_user",
         "password": "",
         "expected": "failure"
@@ -71,8 +71,8 @@
   },
   "SC-004": {
     "name": "Locked User",
-    "testCases": {
-      "TC-LOGIN-014": {
+    "test_cases": {
+      "TC-LOGIN-012": {
         "username": "locked_out_user",
         "password": "secret_sauce",
         "expected": "failure"

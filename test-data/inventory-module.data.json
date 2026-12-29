@@ -1,0 +1,68 @@
+{
+  "SC-006": {
+    "name": "Product Listing",
+    "test_cases": {
+      "TC-INV-002": {
+        "name": "Verify product images",
+        "expected_product_count": 6,
+        "validate_image_visibility": true,
+        "validate_image_loading": true,
+        "validate_image_association": true,
+        "expected": "success"
+      }
+    }
+  },
+  "SC-007": {
+    "name": "Product Information",
+    "test_cases": {
+      "TC-INV-003": {
+        "name": "Verify Add to Cart buttons",
+        "expected_button_text": "Add to cart",
+        "expected_button_count": 6,
+        "expected": "success"
+      }
+    }
+  },
+  "SC-008": {
+    "name": "Product Sorting",
+    "test_cases": {
+      "TC-INV-009": {
+        "name": "Sort by Name A-Z",
+        "sort_option": "az",
+        "sort_field": "name",
+        "sort_direction": "ascending",
+        "expected": "success"
+      },
+      "TC-INV-010": {
+        "name": "Sort by Name Z-A",
+        "sort_option": "za",
+        "sort_field": "name",
+        "sort_direction": "descending",
+        "expected": "success"
+      },
+      "TC-INV-011": {
+        "name": "Sort by Price Low-High",
+        "sort_option": "lohi",
+        "sort_field": "price",
+        "sort_direction": "ascending",
+        "expected": "success"
+      },
+      "TC-INV-012": {
+        "name": "Sort by Price High-Low",
+        "sort_option": "hilo",
+        "sort_field": "price",
+        "sort_direction": "descending",
+        "expected": "success"
+      },
+      "TC-INV-013": {
+        "name": "Verify sorting with equal prices",
+        "sort_option": "lohi",
+        "target_price": 15.99,
+        "expected_matching_products": 2,
+        "validate_price_group": true,
+        "validate_relative_order": false,
+        "expected": "success"
+      }
+    }
+  }
+}

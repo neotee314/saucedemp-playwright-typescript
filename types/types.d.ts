@@ -11,5 +11,5 @@ export type LoginTestCase = {
 
 export type LoginScenario = {
     name: string;
-    testCases: Record<string, LoginTestCase>;
+    test_cases: Record<string, LoginTestCase>;
 };
