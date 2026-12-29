@@ -91,6 +91,9 @@ test.describe('Scenario-SC-007: Product Information', {
             await test.step(`Verify product: ${productData.name} is added to cart'`, async () => {
                 await expect(inventory.shoppingCart).toHaveText('1');
             });
+            await test.step('Change button to `Add to Cart`', async () => {
+                await inventory.removeProductFromCart(productName);
+            });
 
         }
     })
