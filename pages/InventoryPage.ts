@@ -1,5 +1,5 @@
 import {Locator, Page} from "@playwright/test";
-import {Constants, ProductName} from "../utils/constants";
+import {SortOption, ProductName} from "../utils/constants";
 
 export class InventoryPage {
     private readonly page: Page;
@@ -24,7 +24,7 @@ export class InventoryPage {
         await this.page.goto("/inventory.html");
     }
 
-    async sortProducts(option: Constants): Promise<void> {
+    async sortProducts(option: SortOption): Promise<void> {
         await this.sortingSelectContainer.selectOption(option);
     }
 
@@ -48,8 +48,17 @@ export class InventoryPage {
         await product.getByRole('button', {name: 'Remove'}).click();
     }
 
-    getProductName(name: ProductName): Locator {
-        return this.getProductByName(name).getByTestId("inventory-item-name");
+    async getProductNames() {
+        const productNames = this.page.getByTestId("inventory-item-name");
+        return (await productNames.allTextContents()).map(name => name.trim());
+    }
+
+    async getProductPrices() {
+        const prices = await this.page
+            .getByTestId('inventory-item-price')
+            .allTextContents();
+
+        return prices.map(price => Number(price.replace('$', '').trim()));
     }
 
     getProductPrice(name: ProductName): Locator {
@@ -65,6 +74,7 @@ export class InventoryPage {
     }
 
 
+
     get appLogo(): Locator {
         return this.headerLabel;
     }
@@ -76,4 +86,5 @@ export class InventoryPage {
     get shoppingCart(): Locator {
         return this.shoppingCartButton;
     }
+
 }

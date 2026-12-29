@@ -194,11 +194,10 @@ The following six products form the initial reference dataset for inventory, car
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-INV-005 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
-| TC-INV-006 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
-| TC-INV-007 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
-| TC-INV-008 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
-| TC-INV-009 | Verify sorting with equal prices | Inventory page is open. | 1. Select Price Low-High.<br>2. Inspect the two $15.99 products. | Both products appear in the correct price group. Their relative order is not assumed. | Low |
+| TC-INV-007 | Sort by Name A-Z | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (A to Z). | Products are sorted alphabetically ascending. | Medium |
+| TC-INV-008 | Sort by Name Z-A | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Name (Z to A). | Products are sorted alphabetically descending. | Medium |
+| TC-INV-009 | Sort by Price Low-High | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (low to high). | Products are sorted by ascending price. | Medium |
+| TC-INV-010 | Sort by Price High-Low | Inventory page is open. | 1. Open sort dropdown.<br>2. Select Price (high to low). | Products are sorted by descending price. | Medium |
 
 # TS-003: Product Details
 
