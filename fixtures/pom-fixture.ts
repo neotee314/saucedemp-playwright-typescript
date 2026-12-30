@@ -2,12 +2,14 @@ import {test as baseTest} from '@playwright/test';
 import {LoginPage} from "../pages/LoginPage";
 import {InventoryPage} from "../pages/InventoryPage";
 import {LeftNavigationPage} from "../pages/LeftNavigationPage";
+import {ProductDetailPage} from "../pages/ProductDetailPage";
 
 
 type PomFixturesType = {
     login: LoginPage,
     inventory: InventoryPage,
-    leftNavigation: LeftNavigationPage
+    leftNavigation: LeftNavigationPage,
+    productDetail: ProductDetailPage
 }
 
 export const test = baseTest.extend<PomFixturesType>({
@@ -19,5 +21,8 @@ export const test = baseTest.extend<PomFixturesType>({
     },
     leftNavigation: async ({page}, use) => {
         await use(new LeftNavigationPage(page));
+    },
+    productDetail: async ({page}, use) => {
+        await use(new ProductDetailPage(page));
     }
 });
