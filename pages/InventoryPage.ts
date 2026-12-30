@@ -29,13 +29,17 @@ export class InventoryPage {
     }
 
     private getProductByName(name: ProductName): Locator {
-        const inventoryItems = this.inventoryList.getByTestId("inventory-item");
+        return this.inventoryList.getByTestId("inventory-item").filter({hasText: name});
+    }
 
-        const productName = this.page
-            .getByTestId("inventory-item-name")
-            .getByText(name, {exact: true});
+    async openProductDetailByName(name: ProductName) {
+        const product = this.getProductByName(name);
+        await product.getByTestId('inventory-item-description').locator('a').click();
+    }
 
-        return inventoryItems.filter({has: productName});
+    async openProductDetailByImage(name: ProductName) {
+        const product = this.getProductByName(name);
+        await product.locator('.inventory_item_img').locator('a').click();
     }
 
     async addProductToCart(name: ProductName) {
@@ -54,9 +58,7 @@ export class InventoryPage {
     }
 
     async getProductPrices() {
-        const prices = await this.page
-            .getByTestId('inventory-item-price')
-            .allTextContents();
+        const prices = await this.page.getByTestId('inventory-item-price').allTextContents();
 
         return prices.map(price => Number(price.replace('$', '').trim()));
     }
@@ -72,7 +74,6 @@ export class InventoryPage {
     getProductButton(name: ProductName): Locator {
         return this.getProductByName(name).getByRole('button', {name: /^(Add to cart|Remove)$/, exact: true});
     }
-
 
 
     get appLogo(): Locator {
