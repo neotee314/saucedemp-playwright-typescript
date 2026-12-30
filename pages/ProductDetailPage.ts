@@ -1,56 +1,72 @@
 import {Locator, Page} from "@playwright/test";
 
 export class ProductDetailPage {
+
     private readonly page: Page;
-    private readonly productDetailContainer: Locator;
-    private readonly inventoryItemNameConainer: Locator;
-    private readonly inventoryItemDescriptionContainer: Locator;
-    private readonly inventoryItemPriceContainer: Locator;
-    private readonly addToCartButton: Locator;
-    private readonly imageContainer: Locator;
-    private readonly backToInventoryPage: Locator;
+    private readonly productDetailsContainer: Locator;
+    private readonly productNameLocator: Locator;
+    private readonly productDescriptionLocator: Locator;
+    private readonly productPriceLocator: Locator;
+    private readonly productImageLocator: Locator;
+    private readonly cartBadgeLocator: Locator;
+    private readonly backToProductsButtonLocator: Locator;
+    private readonly addToCartButtonLocator: Locator;
 
     constructor(page: Page) {
+
         this.page = page;
-        this.productDetailContainer = page.getByTestId('inventory_details_container');
-        this.inventoryItemNameConainer = page.getByTestId('inventory-item-name');
-        this.inventoryItemDescriptionContainer = page.getByTestId('inventory-item-desc');
-        this.inventoryItemPriceContainer = page.getByTestId('inventory-item-price');
-        this.addToCartButton = page.getByRole('button', {name: 'Add to Cart'});
-        this.imageContainer = page.locator('.inventory_details_img_container');
-        this.backToInventoryPage = page.getByRole('button', {name: 'Back to products'});
+        this.productDetailsContainer = page.getByTestId('inventory-item');
+        this.productNameLocator = page.getByTestId('inventory-item-name');
+        this.productDescriptionLocator = page.getByTestId('inventory-item-desc');
+        this.productPriceLocator = page.getByTestId('inventory-item-price');
+        this.productImageLocator = page.locator('.inventory_details_img_container img');
+        this.cartBadgeLocator = page.getByTestId('shopping-cart-badge');
+        this.backToProductsButtonLocator = page.getByRole('button', {name: 'Back to products'});
+        this.addToCartButtonLocator = page.getByRole('button', {name: 'Add to Cart'});
     }
 
+
     async addToCart() {
-        await this.addToCartButton.click();
+        await this.addToCartButtonLocator.click();
     }
 
     async backToInventory() {
-        await this.backToInventoryPage.click();
+        await this.backToProductsButtonLocator.click();
         await this.page.waitForURL('**/inventory.html');
     }
 
-    get backToProductsButton() {
-        return this.backToInventoryPage;
+    getCartButton(action: 'Add to Cart' | 'Remove'): Locator {
+        return this.page.getByRole('button', {
+            name: action,
+            exact: true
+        });
     }
 
-    get name() {
-        return this.inventoryItemNameConainer;
+    get productDetails(): Locator {
+        return this.productDetailsContainer;
     }
 
-    get description() {
-        return this.inventoryItemDescriptionContainer;
+    get productName(): Locator {
+        return this.productNameLocator;
     }
 
-    get image(): Locator {
-        return this.imageContainer.locator('img');
+    get productDescription(): Locator {
+        return this.productDescriptionLocator;
     }
 
-    get productDetail() {
-        return this.productDetailContainer;
+    get productPrice(): Locator {
+        return this.productPriceLocator;
     }
 
-    get price(): Locator {
-        return this.inventoryItemPriceContainer;
+    get productImage(): Locator {
+        return this.productImageLocator;
+    }
+
+    get cartBadge(): Locator {
+        return this.cartBadgeLocator;
+    }
+
+    get backToProductsButton(): Locator {
+        return this.backToProductsButtonLocator;
     }
 }
