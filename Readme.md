@@ -209,12 +209,7 @@ The following six products form the initial reference dataset for inventory, car
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-PD-001 | Open Backpack details | Inventory page is open. | 1. Click Sauce Labs Backpack. | Backpack detail page opens. | High |
-| TC-PD-002 | Open Bike Light details | Inventory page is open. | 1. Click Sauce Labs Bike Light. | Bike Light detail page opens. | High |
-| TC-PD-003 | Open Bolt T-Shirt details | Inventory page is open. | 1. Click Sauce Labs Bolt T-Shirt. | Correct product detail page opens. | High |
-| TC-PD-004 | Open Fleece Jacket details | Inventory page is open. | 1. Click Sauce Labs Fleece Jacket. | Correct product detail page opens. | High |
-| TC-PD-005 | Open Onesie details | Inventory page is open. | 1. Click Sauce Labs Onesie. | Correct product detail page opens. | High |
-| TC-PD-006 | Open Red T-Shirt details | Inventory page is open. | 1. Click Test.allTheThings() T-Shirt (Red). | Correct product detail page opens. | High |
+| TC-PD-001 | Verify product detail navigation for all products | Inventory page is open. | 1. Select each product from the inventory list.<br>2. Click the product name or image.<br>3. Verify the product detail page.<br>4. Navigate back to the inventory page and repeat for all products. | The corresponding product detail page opens for each of the six products and displays the correct product information. | High |
 
 ### Test Scenario SC-010: Product Details Validation
 
