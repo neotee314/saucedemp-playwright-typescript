@@ -205,20 +205,13 @@ The following six products form the initial reference dataset for inventory, car
 
 **Objective:** Verify product detail navigation, displayed product information, and cart interactions from the detail page.
 
-### Test Scenario SC-009: Product Navigation
+### Test Scenario SC-009: Product Navigation &  Details Validation
 
 | Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
 | TC-PD-001 | Verify product detail navigation for all products | Inventory page is open. | 1. Select each product from the inventory list.<br>2. Click the product name or image.<br>3. Verify the product detail page.<br>4. Navigate back to the inventory page and repeat for all products. | The corresponding product detail page opens for each of the six products and displays the correct product information. | High |
-
-### Test Scenario SC-010: Product Details Validation
-
-| Test Case ID | Test Case Name | Preconditions | Test Steps | Expected Result | Priority |
-|---|---|---|---|---|---|
-| TC-PD-007 | Verify detail page information | Product detail page is open. | 1. Verify product name.<br>2. Verify price.<br>3. Verify image. | Information matches the selected product. | High |
 | TC-PD-008 | Add product from detail page | Product detail page is open. | 1. Click Add to Cart. | Product is added and button state changes to Remove. | High |
-| TC-PD-009 | Return to inventory | Product detail page is open. | 1. Click Back to products. | User returns to Inventory page. | Medium |
-| TC-PD-010 | Verify detail page cart state | Product has been added from detail page. | 1. Navigate back to product details. | Product cart state is consistent with the shopping cart. | Medium |
+
 
 # TS-004: Shopping Cart
 
